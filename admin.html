@@ -31,7 +31,7 @@
             th { background-color: #eee !important; }
             td div, td span { background: transparent !important; border: none !important; padding: 0 !important; color: black !important; box-shadow: none !important; font-size: 11pt !important; font-weight: bold !important; }
             footer { display: block !important; position: fixed; bottom: 10px; width: 100%; text-align: center; font-size: 9pt !important; font-weight: bold !important; border-top: 1px solid #000; padding-top: 5px; }
-            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+- { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
 
         .personel-name-cell { font-size: 1.125rem; font-weight: 700; text-transform: uppercase; }
@@ -60,7 +60,36 @@
         <nav class="bg-white border-b px-8 py-4 flex justify-between items-center sticky top-0 z-50 shadow-sm no-print">
             <div class="flex items-center gap-4"><div class="bg-blue-600 w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-lg"><i class="fa-solid fa-bolt"></i></div><h1 class="font-black text-slate-900 uppercase text-lg tracking-tighter leading-none border-none">SBF PERSONEL TAKİP</h1></div>
             <div id="liveClock" class="hidden lg:flex items-center gap-6 border-x px-8 border-slate-100 text-xl font-black text-slate-800 tabular-nums">...</div>
-            <div class="flex gap-3">
+            <div class="flex gap-3 items-center">
+                <div class="relative" id="ayDropdownWrapper">
+                    <button type="button" onclick="toggleAyMenu()" id="dokumAyBtn" class="bg-slate-100 border border-slate-200 text-slate-800 px-3 py-2.5 rounded-xl text-xs font-black uppercase outline-none cursor-pointer flex items-center gap-2">
+                        <span id="dokumAyLabel">AY SEÇİNİZ</span>
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </button>
+                    <div id="dokumAyMenu" class="hidden absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-2xl shadow-xl p-2 z-50 max-h-72 overflow-y-auto">
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="01" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> OCAK</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="02" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> ŞUBAT</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="03" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> MART</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="04" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> NİSAN</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="05" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> MAYIS</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="06" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> HAZİRAN</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="07" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> TEMMUZ</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="08" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> AĞUSTOS</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="09" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> EYLÜL</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="10" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> EKİM</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="11" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> KASIM</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-xs font-black text-slate-700"><input type="checkbox" value="12" class="dokum-ay-cb rounded accent-rose-600" onchange="updateDokumAyLabel()"> ARALIK</label>
+                    </div>
+                </div>
+                <select id="dokumYil" class="bg-slate-100 border border-slate-200 text-slate-800 px-3 py-2.5 rounded-xl text-xs font-black uppercase outline-none cursor-pointer">
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                </select>
                 <button onclick="topluAylikDokum()" class="bg-rose-600 text-white px-6 py-2.5 rounded-xl text-xs font-black uppercase flex items-center gap-2 shadow-lg hover:bg-rose-700 transition-all"><i class="fa-solid fa-calendar-days"></i> AYLIK DÖKÜM AL</button>
                 <button onclick="window.print()" class="bg-slate-800 text-white px-6 py-2.5 rounded-xl text-xs font-black uppercase flex items-center gap-2 shadow-lg hover:bg-black transition-all"><i class="fa-solid fa-print"></i> PDF / YAZDIR</button>
                 <button onclick="logout()" class="bg-red-50 text-red-500 p-2.5 rounded-xl hover:bg-red-100 transition-all"><i class="fa-solid fa-power-off"></i></button>
@@ -115,7 +144,7 @@
             <div class="p-6 bg-slate-50 border-b flex flex-col md:flex-row gap-4 items-center justify-between no-print">
                 <div class="flex gap-2 w-full md:w-auto items-center">
                     <select id="modalAy" onchange="kisiDetayGoster(document.getElementById('modalName').innerText)" class="p-3 bg-white border border-slate-200 rounded-xl font-bold outline-none text-sm w-32"><option value="01">OCAK</option><option value="02">ŞUBAT</option><option value="03">MART</option><option value="04">NİSAN</option><option value="05">MAYIS</option><option value="06">HAZİRAN</option><option value="07">TEMMUZ</option><option value="08">AĞUSTOS</option><option value="09">EYLÜL</option><option value="10">EKİM</option><option value="11">KASIM</option><option value="12">ARALIK</option></select>
-                    <select id="modalYil" onchange="kisiDetayGoster(document.getElementById('modalName').innerText)" class="p-3 bg-white border border-slate-200 rounded-xl font-bold outline-none text-sm w-24"><option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option></select>
+                    <select id="modalYil" onchange="kisiDetayGoster(document.getElementById('modalName').innerText)" class="p-3 bg-white border border-slate-200 rounded-xl font-bold outline-none text-sm w-24"><option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option></select>
                     <button onclick="kisiDetayGoster(document.getElementById('modalName').innerText, true)" class="bg-blue-600 text-white px-4 py-3 rounded-xl font-black text-xs uppercase tracking-tighter hover:bg-blue-700 transition-all">TÜMÜ</button>
                     <button onclick="kisiDetayGoster(document.getElementById('modalName').innerText, false)" class="bg-rose-500 text-white px-4 py-3 rounded-xl font-black text-xs uppercase tracking-tighter hover:bg-rose-600 transition-all">AYLIK MOD</button>
                 </div>
@@ -133,8 +162,15 @@
     <script>
         const sURL = "https://script.google.com/macros/s/AKfycbzHsifMaIBYD39c1DH_mNpLsvOHM-jwmDvX1CL7x7Fe6TMSAmNVWd2ou5bifUln4cBqUQ/exec";
         let tumKayitlar = []; let sonVeriHash = "";
+        function toggleAyMenu() { document.getElementById('dokumAyMenu').classList.toggle('hidden'); }
+        document.addEventListener('click', function(e) { const wrap = document.getElementById('ayDropdownWrapper'); if (wrap && !wrap.contains(e.target)) { document.getElementById('dokumAyMenu').classList.add('hidden'); } });
+        function updateDokumAyLabel() {
+            const aylar = ["OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"];
+            const secili = Array.from(document.querySelectorAll('.dokum-ay-cb:checked')).map(cb => aylar[parseInt(cb.value, 10) - 1]);
+            document.getElementById('dokumAyLabel').innerText = secili.length === 0 ? "AY SEÇİNİZ" : (secili.length <= 2 ? secili.join(" + ") : `${secili.length} AY SEÇİLİ`);
+        }
         function getTRDate() { const now = new Date(); const trNow = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3 * 3600000)); return trNow.toISOString().split('T')[0]; }
-        function checkAuth() { if (sessionStorage.getItem('admin_session') === 'active') { document.getElementById('lock').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); const trToday = getTRDate(); document.getElementById('tarihInput').value = trToday; document.getElementById('tarihInput').setAttribute('max', trToday); document.getElementById('modalAy').value = (new Date().getMonth() + 1).toString().padStart(2, '0'); baslat(); updateClock(); } }
+        function checkAuth() { if (sessionStorage.getItem('admin_session') === 'active') { document.getElementById('lock').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); const trToday = getTRDate(); document.getElementById('tarihInput').value = trToday; document.getElementById('tarihInput').setAttribute('max', trToday); const curMonth = (new Date().getMonth() + 1).toString().padStart(2, '0'); document.getElementById('modalAy').value = curMonth; document.querySelectorAll('.dokum-ay-cb').forEach(cb => cb.checked = (cb.value === curMonth)); updateDokumAyLabel(); baslat(); updateClock(); } }
         function updateClock() { const now = new Date(); const aylar = ["OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"]; const gunler = ["PAZAR", "PAZARTESİ", "SALI", "ÇARŞAMBA", "PERŞEMBE", "CUMA", "CUMARTESİ"]; document.getElementById('liveClock').innerText = `${now.getDate()} ${aylar[now.getMonth()]} ${now.getFullYear()} - ${gunler[now.getDay()]} - ${now.toLocaleTimeString('tr-TR')}`; let kalanMS = 30000 - (now.getTime() % 30000); let oran = kalanMS / 30000; let colorRGB = `rgb(${Math.floor(239 * (1 - oran))}, ${Math.floor(197 * oran)}, ${Math.floor(94 * oran)})`; if(document.getElementById('timer')) { document.getElementById('timer').innerText = (Math.ceil(kalanMS / 1000) || 30) + " SN KALDI"; document.getElementById('timer').style.color = colorRGB; } if(document.getElementById('timerContainer')) { document.getElementById('timerContainer').style.width = (oran * 100) + "%"; document.getElementById('timerContainer').style.backgroundColor = colorRGB; } setTimeout(updateClock, 1000); }
         function login() { if (document.getElementById('pw').value === "12345") { sessionStorage.setItem('admin_session', 'active'); checkAuth(); } else alert("Hata!"); }
         function logout() { sessionStorage.removeItem('admin_session'); location.reload(); }
@@ -187,7 +223,7 @@
                     const [gH, gM] = g.giris.time.split(':').map(Number);
                     const [cH, cM] = g.cikis.time.split(':').map(Number);
                     const fark = (cH * 60 + cM) - (gH * 60 + gM);
-                    if (fark > 0) sureMetni = `${Math.floor(fark / 60)}s ${fark % 60}dk`;
+                    if (fark > 0) sureMetni = `${Math.floor(fark / 60)}S ${fark % 60}DK`;
                 }
 
                 const girisSaat = g.giris ? g.giris.time : "--:--";
@@ -207,12 +243,7 @@
                             <span class="px-5 py-2.5 rounded-xl border text-lg font-black shadow-sm ${cikisStil}">${cikisSaat}</span>
                         </div>
                     </td>
-                    <td class="text-center font-black italic text-blue-900 text-lg">
-                        <div class="flex items-center justify-center gap-2">
-                            ${sureMetni !== '--' ? '<i class="fa-regular fa-clock text-blue-800/60 text-base"></i>' : ''}
-                            <span>${sureMetni}</span>
-                        </div>
-                    </td>
+                    <td class="text-center font-black text-blue-600 text-lg">${sureMetni}</td>
                     <td class="text-center no-print">
                         ${!g.isGhost ? `<button onclick="kayitlariSil('${g.ids.join(',')}')" class="text-slate-300 hover:text-red-500 p-3"><i class="fa-solid fa-trash-can text-xl"></i></button>` : ''}
                     </td>
@@ -257,7 +288,7 @@
                     const [gH, gM] = g.giris.time.split(':').map(Number);
                     const [cH, cM] = g.cikis.time.split(':').map(Number);
                     const fark = (cH * 60 + cM) - (gH * 60 + gM);
-                    if (fark > 0) { toplamDakika += fark; sureMetni = `${Math.floor(fark / 60)}s ${fark % 60}dk`; }
+                    if (fark > 0) { toplamDakika += fark; sureMetni = `${Math.floor(fark / 60)}S ${fark % 60}DK`; }
                 }
                 const girisSaat = g.giris ? g.giris.time : "--:--";
                 const cikisSaat = g.cikis ? g.cikis.time : "--:--";
@@ -267,29 +298,35 @@
                     <td class="py-4 text-center font-black">
                         <span class="text-emerald-600">${girisSaat}</span> - <span class="text-rose-600">${cikisSaat}</span>
                     </td>
-                    <td class="py-4 text-right"><span class="text-blue-900 font-black italic">${sureMetni}</span></td>
+                    <td class="py-4 text-right"><span class="text-blue-600 font-black">${sureMetni}</span></td>
                 </tr>`;
             });
             document.getElementById('modalTotalTime').innerText = `${Math.floor(toplamDakika / 60)}s ${toplamDakika % 60}dk`;
+            // GÜN HESABI 7 SAAT (420 DAKİKA) ÜZERİNDEN GÜNCELLENDİ
             document.getElementById('modalWorkDays').innerText = `${(toplamDakika / 420).toFixed(1)} GÜN`;
             document.getElementById('personelModal').classList.remove('hidden');
         }
 
         function topluAylikDokum() {
-            const now = new Date(); const curMonth = (now.getMonth() + 1).toString().padStart(2, '0'); const curYear = now.getFullYear().toString();
-            const ayIsmi = ["OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"][now.getMonth()];
+            const seciliAylar = Array.from(document.querySelectorAll('.dokum-ay-cb:checked')).map(cb => cb.value);
+            if (seciliAylar.length === 0) { alert("Lütfen en az bir ay seçiniz!"); return; }
+            const curYear = document.getElementById('dokumYil').value;
+            const aylar = ["OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"];
+            const ayIsmi = seciliAylar.map(m => aylar[parseInt(m, 10) - 1]).join(" - ");
             const personeller = [...new Set(tumKayitlar.map(r => r.name.toUpperCase().trim()))].sort((a, b) => a.localeCompare(b, 'tr'));
-            let htmlTablo = `<table><thead><tr><th style="width:60px">NO</th><th>PERSONEL ADI SOYADI</th><th>TOPLAM SÜRE</th><th>GÜN (7s)</th></tr></thead><tbody>`;
+            // BAŞLIK GÜN (7S) OLARAK GÜNCELLENDİ
+            let htmlTablo = `<table><thead><tr><th style="width:60px">NO</th><th>PERSONEL ADI SOYADI</th><th>TOPLAM SÜRE</th><th>GÜN (7S)</th></tr></thead><tbody>`;
             let noCount = 1;
             personeller.forEach(pName => {
-                const aylikKayitlar = tumKayitlar.filter(r => { const parts = r.date.split('.'); return r.name.toUpperCase().trim() === pName && parts[1] === curMonth && parts[2] === curYear; });
+                const aylikKayitlar = tumKayitlar.filter(r => { const parts = r.date.split('.'); return r.name.toUpperCase().trim() === pName && seciliAylar.includes(parts[1]) && parts[2] === curYear; });
                 const gunlukGruplar = {}; aylikKayitlar.forEach(r => { if (!gunlukGruplar[r.date]) gunlukGruplar[r.date] = []; gunlukGruplar[r.date].push(r); });
                 let pDakika = 0;
                 Object.values(gunlukGruplar).forEach(logs => {
                     let giris = logs.find(l => l.type === "GİRİŞ"); let cikis = logs.find(l => l.type === "ÇIKIŞ");
                     if (giris && cikis) { const [gH, gM] = giris.time.split(':').map(Number); const [cH, cM] = cikis.time.split(':').map(Number); const fark = (cH * 60 + cM) - (gH * 60 + gM); if (fark > 0) pDakika += fark; }
                 });
-                if (pDakika > 0) { htmlTablo += `<tr><td>${noCount++}</td><td style="text-align:left;padding-left:20px">${pName}</td><td>${Math.floor(pDakika / 60)}s ${pDakika % 60}dk</td><td>${(pDakika/420).toFixed(1)}</td></tr>`; }
+                // TABLO HESABI 420 DAKİKA (7 SAAT) ÜZERİNDEN GÜNCELLENDİ
+                if (aylikKayitlar.length > 0) { htmlTablo += `<tr><td>${noCount++}</td><td style="text-align:left;padding-left:20px">${pName}</td><td>${Math.floor(pDakika / 60)}S ${pDakika % 60}DK</td><td>${(pDakika/420).toFixed(1)}</td></tr>`; }
             });
             htmlTablo += "</tbody></table>";
             const pencere = window.open('', '', 'height=800,width=1000');
